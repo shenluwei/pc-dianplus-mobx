@@ -8,9 +8,6 @@ import type { BigTableColumn } from '@dianplusjs/dp-components';
 import { MainStoreType } from '../type';
 
 interface MainTableProps {
-  // data: any[];
-  // onSelect?: (selectedRowKeys: any[]) => void;
-  // selectedRowKeys?: any[];
   copy: (record: any) => void;
   edit: (record: any) => void;
   remove: (record: any) => void;

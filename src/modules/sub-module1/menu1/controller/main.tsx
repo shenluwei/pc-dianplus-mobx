@@ -14,9 +14,9 @@ let searchParam: any = {
   brandId: window.currentBrandId,
   showCount: 20,
 };
-interface IProps {}
+interface IProps { }
 
-const Main: FC<IProps> = observer(() => {
+const Main: FC<IProps> = () => {
   const mainStore = useLocalStore(() => new MainStore());
 
   // const [selectedRowKeys, setSelectedRowKeys] = useState<React.Key[]>([]);
@@ -144,6 +144,7 @@ const Main: FC<IProps> = observer(() => {
       </AppLayout>
     </Provider>
   );
-});
+};
 
-export default Main;
+// 使用 observer 确保组件响应式更新
+export default observer(Main);

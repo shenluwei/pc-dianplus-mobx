@@ -10,7 +10,7 @@
   "sysCode": "smartx",
   "sysVersion": "0.0.1",
   "devServer": {
-    "port": 8190
+    "port": 8100
   },
   "node": {
     "fs": "empty"

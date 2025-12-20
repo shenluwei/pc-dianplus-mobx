@@ -5,7 +5,6 @@
     "prod": "dihog build --zip",
     "analyze": "dihog dev --analyze",
     "smp": "dihog dev --smp",
-    "dev": "dihog build -w --debug",
     "lint": "eslint --ext .js src test",
     "prepare": "husky install"
   },
@@ -31,7 +30,7 @@
     ]
   },
   "dependencies": {
-    "@dianplusjs/dp-components": "2.15.0-alpha.2",
+    "@dianplusjs/dp-components": "2.15.0-alpha.8",
     "@dianplusjs/utils": "2.15.0-alpha.2",
     "dihog": "4.2.1",
     "mobx": "^4.8.0",

@@ -7,11 +7,9 @@ const pages = [
   // 菜单
   ...m('20', [
     // 模块1
-    ['2010', AsyncComponent(() => import('./modules/m1/hooks-demo'))], // 页面ID: '1010'
+    ['2010', AsyncComponent(() => import('./modules/sub-module1/menu1'))], // 页面ID: '1010'
   ]),
 ];
-
-// 在渲染菜单前处理国际化
 render({
   pages,
   getDefaultPage: () => {

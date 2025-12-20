@@ -16,30 +16,6 @@ const Search: React.FC<SearchProps> = (props) => {
     onSearch?.(query, queryType, other);
   };
 
-  // // 手动设置字段值示例
-  // const handleSetFieldValue = () => {
-  //   if (searchFormRef.current?.queryForm) {
-  //     searchFormRef.current.queryForm.setFieldValue('goodsName', '测试商品');
-  //     message.success('商品名称已设置为：测试商品');
-  //   }
-  // };
-
-  // // 获取字段值示例
-  // const handleGetFieldValue = () => {
-  //   if (searchFormRef.current?.queryForm) {
-  //     const statusValue = searchFormRef.current.queryForm.getFieldValue('status');
-  //     message.info(`当前状态值为：${statusValue}`);
-  //   }
-  // };
-
-  // // 重置所有字段示例
-  // const handleResetFields = () => {
-  //   if (searchFormRef.current?.queryForm) {
-  //     searchFormRef.current.queryForm.resetFields();
-  //     message.success('所有搜索条件已重置');
-  //   }
-  // };
-
   return (
     <div>
       <div style={{ background: '#e3e3e3' }}>

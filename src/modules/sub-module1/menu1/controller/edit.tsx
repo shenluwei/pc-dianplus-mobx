@@ -9,9 +9,9 @@ import { RouteComponentProps } from 'react-router';
 import EditStore from '../store/edit';
 import EditTables from '../components/edit-tables';
 
-interface EditProps extends RouteComponentProps<{ id: string }> {}
+interface EditProps extends RouteComponentProps<{ id: string }> { }
 
-const Edit: FC<EditProps> = observer((props) => {
+const Edit: FC<EditProps> = (props) => {
   const editStore = useLocalStore(() => new EditStore());
   const { items, isLoading } = editStore;
 
@@ -48,7 +48,6 @@ const Edit: FC<EditProps> = observer((props) => {
       </AppLayout>
     </Provider>
   );
-});
-
-// 使用 withRouter 确保路由参数能够正确传递
-export default withRouter(Edit);
+};
+// 使用 withRouter 确保路由参数能够正确传递, 使用 observer 确保组件响应式更新
+export default withRouter(observer(Edit));
