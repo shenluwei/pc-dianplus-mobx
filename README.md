@@ -6,21 +6,31 @@
 
 ## 2. 技术栈
 
-| 技术/框架 | 版本 | 用途 |
-| --- | --- | --- |
-| React | 17.0.2 | UI 框架 |
-| TypeScript | 5.x | 类型系统 |
-| MobX | ^4.8.0 | 状态管理 |
-| Java | 20.x | 模版引擎 |
-| react-router-dom | ^4.0.0 | 路由管理 |
+| 技术/框架                 | 版本           | 用途       |
+| ------------------------- | -------------- | ---------- |
+| React                     | 17.0.2         | UI 框架    |
+| TypeScript                | 5.x            | 类型系统   |
+| MobX                      | ^4.8.0         | 状态管理   |
+| Java                      | 20.x           | 模版引擎   |
+| react-router-dom          | ^4.0.0         | 路由管理   |
 | @dianplusjs/dp-components | 2.15.0-alpha.8 | 业务组件库 |
-| @dianplusjs/utils | 2.15.0-alpha.2 | 工具函数库 |
-| dihog | 4.2.1 | 构建工具 |
-| antd | 5.10.0 | UI 组件库 |
+| @dianplusjs/utils         | 2.15.0-alpha.2 | 工具函数库 |
+| dihog                     | 4.2.1          | 构建工具   |
+| antd                      | 5.10.0         | UI 组件库  |
 
 ## 3. 项目目录结构
 
+初始化项目时，请按照以下顺序创建项目结构：
 ```
+├── .npmrc                 # NPM 配置
+├── .prettierrc            # Prettier 配置
+├── dihog.json             # Dihog 构建配置
+├── package.json           # 项目配置
+├── tsconfig.json          # TypeScript 配置
+├── .eslintrc.json         # ESLint 配置
+├── .gitignore             # Git 忽略配置
+├── global.d.ts            # 全局类型声明
+├── jsconfig.json          # JS 配置
 ├── public/                 # 静态资源
 │   ├── index.html         # HTML 入口文件
 │   ├── favicon.ico        # 网站图标
@@ -40,30 +50,27 @@
 │       │       ├── 404.html   # 404错误页面
 │       │       └── 500.html   # 500错误页面
 ├── src/                   # 源代码
-│   ├── index.tsx          # 应用入口
-│   └── modules/           # 业务模块
-│       └── sub-module1/   # 子模块
-│           └── menu1/     # 菜单页面
-│               ├── api/   # API 接口
-│               ├── auth.tsx # 权限配置
-│               ├── components/ # 业务组件
-│               │   ├── edit-modal.tsx # 编辑模态框
-│               │   └── main-table.tsx # 主表格
-│               ├── controller/ # 控制器
-│               │   └── main.tsx # 主控制器
-│               ├── index.tsx # 页面入口
-│               ├── store/ # 状态管理
-│               │   └── main.ts # 主状态管理
-│               └── type/ # 类型定义
-├── package.json           # 项目配置
-├── tsconfig.json          # TypeScript 配置
-├── .eslintrc.json         # ESLint 配置
-├── .gitignore             # Git 忽略配置
-├── .npmrc                 # NPM 配置
-├── .prettierrc            # Prettier 配置
-├── dihog.json             # Dihog 构建配置
-├── global.d.ts            # 全局类型声明
-├── jsconfig.json          # JS 配置
+│   ├── index.tsx          # 应用入口示例
+│   └── modules/           # 业务模块示例
+│       └── sub-module1/   # 子模块示例
+│           └── menu1/     # 菜单页面示例
+│               ├── api/   # API 接口示例
+│               │   └── api-manager.ts # API 管理示例
+│               ├── type/ # 类型定义示例
+│               │   └── index.ts # 类型定义示例
+│               ├── auth.tsx # 权限配置示例
+│               ├── index.tsx # 菜单页面入口示例
+│               ├── components/ # 业务组件示例
+│               │   ├── search.tsx # 查询栏示例
+│               │   ├── edit-tables.tsx # 新开也编辑页列表示例
+│               │   ├── edit-modal.tsx # 编辑模态框示例
+│               │   └── main-table.tsx # 主表格示例
+│               ├── controller/ # 控制器示例
+│               │   └── main-c.tsx # 主控界面示例
+│               │   └── edit-c.tsx # 编辑主控页面示例
+│               └── store/ # 状态管理示例
+│                   └── main.ts # 主状态管理示例
+│                   └── edit.ts # 编辑界面状态管理示例
 └── typings.d.ts           # 全局窗口类型声明
 ```
 
@@ -87,12 +94,15 @@ always-auth=true
 ```bash
 npm login --registry=https://nexus3.dianplus.cn/repository/npm-group/
 ```
+
 登录成功后，系统会提示输入用户名、密码和邮箱。请使用公司提供的私有仓库账号进行登录。
 
 **注意**：此步骤为项目初始化的**必备步骤**，如果跳过，将无法安装 `dihog` 和 `@dianplusjs` 相关依赖，导致项目构建失败。
 
 ### 4.3 Yarn 安装
+
 安装 Yarn，用于管理依赖包和构建项目：
+
 ```bash
 npm install yarn -g
 ```
@@ -104,8 +114,10 @@ npm install yarn -g
 ### 5.1 核心HTML文件
 
 #### 5.1.1 主入口文件 (public/index.html)
+
 项目的主要HTML入口文件，用于加载React应用和全局资源。
-``` html
+
+```html
 <#assign title>店+服务平台</#assign>
 <#assign htmlHead>
 </#assign>
@@ -116,8 +128,10 @@ npm install yarn -g
 ```
 
 #### 5.1.2 应用首页模板 (public/views/index.html)
+
 应用的首页模板，包含了应用的基本结构和初始内容。
-``` html
+
+```html
 <#assign title>店+服务平台</#assign>
 <#assign htmlHead>
     <link rel="stylesheet" type="text/css" href="${contextPath}/src/index.css?v=${version}" />
@@ -129,308 +143,370 @@ npm install yarn -g
 ```
 
 #### 5.1.3 主布局文件 (public/views/layout/layout.html)
+
 应用的主布局文件，使用FreeMarker语法编写，定义了应用的整体布局结构，包括头部、侧边栏和内容区域。
-``` html
+
+```html
 <!DOCTYPE html>
 <html>
-<head>
-  <title>${title!"智能商品"}</title>
-  <meta charset="UTF-8">
-  <meta http-equiv="Cache-Control" content="no-cache,must-revalidate" />
-  <meta name="description" content="">
-  <meta name="author" content="">
-  <link rel="stylesheet"
-    href="https://file.dianplus.cn/assets/globals/font-awesome-4.7.0/css/font-awesome.min.css?v=${version}">
-  <style>
-  </style>
-  <script src="https://file.dianplus.cn/assets/globals/plupload-master/js/plupload.full.min.js?v=${version}"
-    type="text/javascript"></script>
-  <script src="https://file.dianplus.cn/assets/globals/chinese.js?v=${version}"></script>
-  <script src="https://file.dianplus.cn/assets/globals/pinyin.js?v=${version}"></script>
-  <!--获取FreeMark注册到页面的数据Start-->
-  <script type="text/javascript">
-    Date.prototype.Format = function (fmt) {
-      var o = {
-        "M+": this.getMonth() + 1, //月份
-        "d+": this.getDate(), //日
-        "h+": this.getHours(), //小时
-        "m+": this.getMinutes(), //分
-        "s+": this.getSeconds(), //秒
-        "q+": Math.floor((this.getMonth() + 3) / 3), //季度
-        "S": this.getMilliseconds() //毫秒
-      };
-      if (/(y+)/.test(fmt)) fmt = fmt.replace(RegExp.$1, (this.getFullYear() + "").substr(4 - RegExp.$1.length));
-      for (var k in o)
-        if (new RegExp("(" + k + ")").test(fmt)) fmt = fmt.replace(RegExp.$1, (RegExp.$1.length == 1) ? (o[k]) : (("00" + o[k]).substr(("" + o[k]).length)));
-      return fmt;
-    }
-    window.menuSysCode = "${menuSysCode}";
-    window.webRouteName = "${webRouteName}";
-    window.menuVersion = "${menuVersion}";
-    window.currentBrandId = "${entId}";
-    window.currentEntId = "${entId}";
-    window.requestId = "${requestId}";
-    window.currentRoleId = "${roleId}";
-    window.currentRoleRelation = "${relation}";
-    window.currentMenu = "${menu}";
-    window.currentModule = "${module}";
-    window.currentStorageId = "${storageId}";
-    window.currentDate = '${(currentDate?string("yyyy-MM-dd"))!""}' || (new Date().Format('yyyy-MM-dd'));
-    window._path = "${contextPath}";
-    window.version = "${version}";
-    <#if userInfo ? exists >
-      window.userInfo = ${ userInfo!{} };
-    </#if>
-    <#if menus ? exists >
-      window.menus = ${ menus!{} };
-    </#if>
-    <#if homeMenu ? exists >
-      window.homeMenu = ${ homeMenu!{} };
-    </#if>
-    <#if functions ? exists >
-      window.functions = ${ functions!{} };
-    </#if>
-  </script>
-  <!--获取FreeMark注册到页面的数据End-->
-  ${htmlHead!""}
-  <#include "/menu.html" ignore_missing=true />
-</head>
-<body>
-  <div id="root" style="height: 100%"></div>
-  ${footScript!""}
-</body>
+  <head>
+    <title>${title!"智能商品"}</title>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Cache-Control" content="no-cache,must-revalidate" />
+    <meta name="description" content="" />
+    <meta name="author" content="" />
+    <link
+      rel="stylesheet"
+      href="https://file.dianplus.cn/assets/globals/font-awesome-4.7.0/css/font-awesome.min.css?v=${version}"
+    />
+    <style></style>
+    <script
+      src="https://file.dianplus.cn/assets/globals/plupload-master/js/plupload.full.min.js?v=${version}"
+      type="text/javascript"
+    ></script>
+    <script src="https://file.dianplus.cn/assets/globals/chinese.js?v=${version}"></script>
+    <script src="https://file.dianplus.cn/assets/globals/pinyin.js?v=${version}"></script>
+    <!--获取FreeMark注册到页面的数据Start-->
+    <script type="text/javascript">
+      Date.prototype.Format = function (fmt) {
+        var o = {
+          "M+": this.getMonth() + 1, //月份
+          "d+": this.getDate(), //日
+          "h+": this.getHours(), //小时
+          "m+": this.getMinutes(), //分
+          "s+": this.getSeconds(), //秒
+          "q+": Math.floor((this.getMonth() + 3) / 3), //季度
+          "S": this.getMilliseconds() //毫秒
+        };
+        if (/(y+)/.test(fmt)) fmt = fmt.replace(RegExp.$1, (this.getFullYear() + "").substr(4 - RegExp.$1.length));
+        for (var k in o)
+          if (new RegExp("(" + k + ")").test(fmt)) fmt = fmt.replace(RegExp.$1, (RegExp.$1.length == 1) ? (o[k]) : (("00" + o[k]).substr(("" + o[k]).length)));
+        return fmt;
+      }
+      window.menuSysCode = "${menuSysCode}";
+      window.webRouteName = "${webRouteName}";
+      window.menuVersion = "${menuVersion}";
+      window.currentBrandId = "${entId}";
+      window.currentEntId = "${entId}";
+      window.requestId = "${requestId}";
+      window.currentRoleId = "${roleId}";
+      window.currentRoleRelation = "${relation}";
+      window.currentMenu = "${menu}";
+      window.currentModule = "${module}";
+      window.currentStorageId = "${storageId}";
+      window.currentDate = '${(currentDate?string("yyyy-MM-dd"))!""}' || (new Date().Format('yyyy-MM-dd'));
+      window._path = "${contextPath}";
+      window.version = "${version}";
+      <#if userInfo ? exists >
+        window.userInfo = ${ userInfo!{} };
+      </#if>
+      <#if menus ? exists >
+        window.menus = ${ menus!{} };
+      </#if>
+      <#if homeMenu ? exists >
+        window.homeMenu = ${ homeMenu!{} };
+      </#if>
+      <#if functions ? exists >
+        window.functions = ${ functions!{} };
+      </#if>
+    </script>
+    <!--获取FreeMark注册到页面的数据End-->
+    ${htmlHead!""} <#include "/menu.html" ignore_missing=true />
+  </head>
+  <body>
+    <div id="root" style="height: 100%"></div>
+    ${footScript!""}
+  </body>
 </html>
 ```
+
 ### 5.2 错误处理页面
+
 这些页面用于处理不同类型的错误和异常情况：
+
 #### 5.2.1 通用异常页面
+
 - `public/views/common/exception/error.html` - 通用错误页面
-``` html
+
+```html
 <!DOCTYPE html>
 <html>
-<head>
-	<meta charset="UTF-8">
-</head>
-<body>
-	<div class="page_error" style="width:100%;margin-top:100px;">
-		<div class="con_error" style="width:600px;margin: 0 auto;">
-			<img src="https://file.dianplus.cn/assets/images/404.gif" />
-			<div style="color:#888;padding-left: 100px;">
-				<h3>页面出错了，别着急！请尝试以下操作：</h3>
-				<span>给您带来不便，我们深表歉意。</span>
-				<p>1服务器未正常启动！请重新启动服务器再进行登录！</p>
-				<p>2.服务器太忙，请稍候再访问！</p>
-				<p>3.连接超时，请重新登录系统！</p>
-				<p>4.该文件或页面被删除！请联系系统管理员！</p>
-				<p>5.页面配置错误！请联系系统管理员！</p>
-				<p>6.程序出错！请联系系统管理员！</p>
-				<p style="text-align: right;">
-					<a href="${contextPath}/"
-						style="padding:5px 20px;text-decoration: none;color:#fff;margin-right: 50px;background-color: #108ee9;border-radius:5px; ">返回首页</a>
-				</p>
-			</div>
-		</div>
-	</div>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+  </head>
+  <body>
+    <div class="page_error" style="width:100%;margin-top:100px;">
+      <div class="con_error" style="width:600px;margin: 0 auto;">
+        <img src="https://file.dianplus.cn/assets/images/404.gif" />
+        <div style="color:#888;padding-left: 100px;">
+          <h3>页面出错了，别着急！请尝试以下操作：</h3>
+          <span>给您带来不便，我们深表歉意。</span>
+          <p>1服务器未正常启动！请重新启动服务器再进行登录！</p>
+          <p>2.服务器太忙，请稍候再访问！</p>
+          <p>3.连接超时，请重新登录系统！</p>
+          <p>4.该文件或页面被删除！请联系系统管理员！</p>
+          <p>5.页面配置错误！请联系系统管理员！</p>
+          <p>6.程序出错！请联系系统管理员！</p>
+          <p style="text-align: right;">
+            <a
+              href="${contextPath}/"
+              style="padding:5px 20px;text-decoration: none;color:#fff;margin-right: 50px;background-color: #108ee9;border-radius:5px; "
+              >返回首页</a
+            >
+          </p>
+        </div>
+      </div>
+    </div>
+  </body>
 </html>
 ```
+
 - `public/views/common/exception/noauth_error.html` - 无权限访问错误页面
-``` html
+
+```html
 <!DOCTYPE html>
 <html>
-<head>
-  <meta charset="UTF-8">
-</head>
-<body>
-  <div class="page_error" style="width:100%;margin-top:100px;">
-    <div class="con_error" style="width:600px;margin: 0 auto;">
-      <img src="https://file.dianplus.cn/assets/images/401.gif" />
-      <div style="color:#888;padding-left: 100px;">
-        <h3>对不起，您没有访问该页面的权限</h3>
-        <span>如有需要请联络您所属公司或机构的管理员分配权限，给您带来不便，我们深表歉意。</span>
-        <p style="text-align: right;">
-          <a href="${contextPath}/logout/cas"
-            style="padding:5px 20px;text-decoration: none;color:#fff;margin-right: 10px;background-color: #E91010;border-radius:5px; ">退出系统</a>
-          <a href="${contextPath}/"
-            style="padding:5px 20px;text-decoration: none;color:#fff;margin-right: 50px;background-color: #108ee9;border-radius:5px; ">返回首页</a>
-        </p>
+  <head>
+    <meta charset="UTF-8" />
+  </head>
+  <body>
+    <div class="page_error" style="width:100%;margin-top:100px;">
+      <div class="con_error" style="width:600px;margin: 0 auto;">
+        <img src="https://file.dianplus.cn/assets/images/401.gif" />
+        <div style="color:#888;padding-left: 100px;">
+          <h3>对不起，您没有访问该页面的权限</h3>
+          <span>如有需要请联络您所属公司或机构的管理员分配权限，给您带来不便，我们深表歉意。</span>
+          <p style="text-align: right;">
+            <a
+              href="${contextPath}/logout/cas"
+              style="padding:5px 20px;text-decoration: none;color:#fff;margin-right: 10px;background-color: #E91010;border-radius:5px; "
+              >退出系统</a
+            >
+            <a
+              href="${contextPath}/"
+              style="padding:5px 20px;text-decoration: none;color:#fff;margin-right: 50px;background-color: #108ee9;border-radius:5px; "
+              >返回首页</a
+            >
+          </p>
+        </div>
       </div>
     </div>
-  </div>
-</body>
+  </body>
 </html>
 ```
+
 - `public/views/common/exception/noshop_error.html` - 无店铺错误页面
-``` html
+
+```html
 <!DOCTYPE html>
 <html>
-<head>
-  <meta charset="UTF-8">
-</head>
-<body>
-  <div class="page_error" style="width:100%;margin-top:100px;">
-    <div class="con_error" style="width:600px;margin: 0 auto;">
-      <img src="https://file.dianplus.cn/assets/images/401.gif" />
-      <div style="color:#888;padding-left: 100px;">
-        <h3>对不起，您没有所属门店，不能登录POS系统</h3>
-        <span>如有需要请联络您所属公司或机构的管理员设置所属门店，给您带来不便，我们深表歉意。</span>
-        <p style="text-align: right;">
-          <a href="${contextPath}/logout/cas"
-            style="padding:5px 20px;text-decoration: none;color:#fff;margin-right: 10px;background-color: #E91010;border-radius:5px; ">退出系统</a>
-          <a href="${contextPath}/"
-            style="padding:5px 20px;text-decoration: none;color:#fff;margin-right: 50px;background-color: #108ee9;border-radius:5px; ">返回首页</a>
-        </p>
+  <head>
+    <meta charset="UTF-8" />
+  </head>
+  <body>
+    <div class="page_error" style="width:100%;margin-top:100px;">
+      <div class="con_error" style="width:600px;margin: 0 auto;">
+        <img src="https://file.dianplus.cn/assets/images/401.gif" />
+        <div style="color:#888;padding-left: 100px;">
+          <h3>对不起，您没有所属门店，不能登录POS系统</h3>
+          <span
+            >如有需要请联络您所属公司或机构的管理员设置所属门店，给您带来不便，我们深表歉意。</span
+          >
+          <p style="text-align: right;">
+            <a
+              href="${contextPath}/logout/cas"
+              style="padding:5px 20px;text-decoration: none;color:#fff;margin-right: 10px;background-color: #E91010;border-radius:5px; "
+              >退出系统</a
+            >
+            <a
+              href="${contextPath}/"
+              style="padding:5px 20px;text-decoration: none;color:#fff;margin-right: 50px;background-color: #108ee9;border-radius:5px; "
+              >返回首页</a
+            >
+          </p>
+        </div>
       </div>
     </div>
-  </div>
-</body>
+  </body>
 </html>
 ```
+
 #### 5.2.2 HTTP状态页面
+
 - `public/views/common/status/400.html` - 400 Bad Request错误页面
-``` html
+
+```html
 <!DOCTYPE html>
 <html>
-<head>
-  <meta charset="UTF-8">
-</head>
-<body>
-  <div class="page_error" style="width:100%;margin-top:100px;">
-    <div class="con_error" style="width:600px;margin: 0 auto;">
-      <img src="https://file.dianplus.cn/assets/images/404.gif" />
-      <div style="color:#888;padding-left: 100px;">
-        <h3>页面出错了，别着急！请尝试以下操作：</h3>
-        <span>给您带来不便，我们深表歉意。</span>
-        <p>1服务器未正常启动！请重新启动服务器再进行登录！</p>
-        <p>2.服务器太忙，请稍候再访问！</p>
-        <p>3.连接超时，请重新登录系统！</p>
-        <p>4.该文件或页面被删除！请联系系统管理员！</p>
-        <p>5.页面配置错误！请联系系统管理员！</p>
-        <p>6.程序出错！请联系系统管理员！</p>
-        <p style="text-align: right;">
-          <a href="${contextPath}/"
-            style="padding:5px 20px;text-decoration: none;color:#fff;margin-right: 50px;background-color: #108ee9;border-radius:5px; ">返回首页</a>
-        </p>
+  <head>
+    <meta charset="UTF-8" />
+  </head>
+  <body>
+    <div class="page_error" style="width:100%;margin-top:100px;">
+      <div class="con_error" style="width:600px;margin: 0 auto;">
+        <img src="https://file.dianplus.cn/assets/images/404.gif" />
+        <div style="color:#888;padding-left: 100px;">
+          <h3>页面出错了，别着急！请尝试以下操作：</h3>
+          <span>给您带来不便，我们深表歉意。</span>
+          <p>1服务器未正常启动！请重新启动服务器再进行登录！</p>
+          <p>2.服务器太忙，请稍候再访问！</p>
+          <p>3.连接超时，请重新登录系统！</p>
+          <p>4.该文件或页面被删除！请联系系统管理员！</p>
+          <p>5.页面配置错误！请联系系统管理员！</p>
+          <p>6.程序出错！请联系系统管理员！</p>
+          <p style="text-align: right;">
+            <a
+              href="${contextPath}/"
+              style="padding:5px 20px;text-decoration: none;color:#fff;margin-right: 50px;background-color: #108ee9;border-radius:5px; "
+              >返回首页</a
+            >
+          </p>
+        </div>
       </div>
     </div>
-  </div>
-</body>
+  </body>
 </html>
 ```
+
 - `public/views/common/status/401.html` - 401 Unauthorized错误页面
-``` html
+
+```html
 <!DOCTYPE html>
 <html>
-<head>
-  <meta charset="UTF-8">
-</head>
-<body>
-  <div class="page_error" style="width:100%;margin-top:100px;">
-    <div class="con_error" style="width:50%;margin: 0 auto;">
-      <img src="https://file.dianplus.cn/assets/images/401.gif" />
-      <div style="color:#888;padding-left: 100px;">
-        <h3>对不起，您没有权限</h3>
-        <span>给您带来不便，我们深表歉意。</span>
-        <p style="text-align: right;">
-          <a href="${contextPath}/logout/cas"
-            style="padding:5px 20px;text-decoration: none;color:#fff;margin-right: 10px;background-color: #E91010;border-radius:5px; ">退出系统</a>
-          <a href="${contextPath}/"
-            style="padding:5px 20px;text-decoration: none;color:#fff;margin-right: 50px;background-color: #108ee9;border-radius:5px; ">返回首页</a>
-        </p>
+  <head>
+    <meta charset="UTF-8" />
+  </head>
+  <body>
+    <div class="page_error" style="width:100%;margin-top:100px;">
+      <div class="con_error" style="width:50%;margin: 0 auto;">
+        <img src="https://file.dianplus.cn/assets/images/401.gif" />
+        <div style="color:#888;padding-left: 100px;">
+          <h3>对不起，您没有权限</h3>
+          <span>给您带来不便，我们深表歉意。</span>
+          <p style="text-align: right;">
+            <a
+              href="${contextPath}/logout/cas"
+              style="padding:5px 20px;text-decoration: none;color:#fff;margin-right: 10px;background-color: #E91010;border-radius:5px; "
+              >退出系统</a
+            >
+            <a
+              href="${contextPath}/"
+              style="padding:5px 20px;text-decoration: none;color:#fff;margin-right: 50px;background-color: #108ee9;border-radius:5px; "
+              >返回首页</a
+            >
+          </p>
+        </div>
       </div>
     </div>
-  </div>
-</body>
+  </body>
 </html>
 ```
+
 - `public/views/common/status/404.html` - 404 Not Found错误页面
-``` html
+
+```html
 <!DOCTYPE html>
 <html>
-<head>
-  <meta charset="UTF-8">
-</head>
-<body>
-  <div class="page_error" style="width:100%;margin-top:100px;">
-    <div class="con_error" style="width:600px;margin: 0 auto;">
-      <img src="https://file.dianplus.cn/assets/images/404.gif" />
-      <div style="color:#888;padding-left: 100px;">
-        <h3>页面出错了，别着急！请尝试以下操作：</h3>
-        <span>给您带来不便，我们深表歉意。</span>
-        <p>1.服务器未正常启动！请重新启动服务器再进行登录！</p>
-        <p>2.服务器太忙，请稍候再访问！</p>
-        <p>3.连接超时，请重新登录系统！</p>
-        <p>4.该文件或页面被删除！请联系系统管理员！</p>
-        <p>5.页面配置错误！请联系系统管理员！</p>
-        <p>6.程序出错！请联系系统管理员！</p>
-        <p style="text-align: right;">
-          <a href="${contextPath}/"
-            style="padding:5px 20px;text-decoration: none;color:#fff;margin-right: 50px;background-color: #108ee9;border-radius:5px; ">返回首页</a>
-        </p>
+  <head>
+    <meta charset="UTF-8" />
+  </head>
+  <body>
+    <div class="page_error" style="width:100%;margin-top:100px;">
+      <div class="con_error" style="width:600px;margin: 0 auto;">
+        <img src="https://file.dianplus.cn/assets/images/404.gif" />
+        <div style="color:#888;padding-left: 100px;">
+          <h3>页面出错了，别着急！请尝试以下操作：</h3>
+          <span>给您带来不便，我们深表歉意。</span>
+          <p>1.服务器未正常启动！请重新启动服务器再进行登录！</p>
+          <p>2.服务器太忙，请稍候再访问！</p>
+          <p>3.连接超时，请重新登录系统！</p>
+          <p>4.该文件或页面被删除！请联系系统管理员！</p>
+          <p>5.页面配置错误！请联系系统管理员！</p>
+          <p>6.程序出错！请联系系统管理员！</p>
+          <p style="text-align: right;">
+            <a
+              href="${contextPath}/"
+              style="padding:5px 20px;text-decoration: none;color:#fff;margin-right: 50px;background-color: #108ee9;border-radius:5px; "
+              >返回首页</a
+            >
+          </p>
+        </div>
       </div>
     </div>
-  </div>
-</body>
+  </body>
 </html>
 ```
+
 - `public/views/common/status/500.html` - 500 Internal Server Error错误页面
-``` html
+
+```html
 <!DOCTYPE html>
 <html>
-<head>
-  <meta charset="UTF-8">
-</head>
-<body>
-  <div class="page_error" style="width:100%;margin-top:100px;">
-    <div class="con_error" style="width:600px;margin: 0 auto;">
-      <img src="https://file.dianplus.cn/assets/images/500.gif" />
-      <div style="color:#888;padding-left: 100px; text-align: center">
-        <h3>对不起，您所访问的页面不存在！</h3>
-        <p style="text-align: center;">
-          <a href="javascript:history.back(-1)"
-            style="padding:5px 20px;text-decoration: none;color:#fff;margin-right: 10px;background-color: #108ee9;border-radius:5px; ">返回上页</a>
-          <a href="${contextPath}/logout/cas"
-            style="padding:5px 20px;text-decoration: none;color:#fff;margin-right: 5px;background-color: #108ee9;border-radius:5px; ">退出系统</a>
-          <a href="${contextPath}/"
-            style="padding:5px 20px;text-decoration: none;color:#fff;margin-right: 50px;background-color: #108ee9;border-radius:5px; ">返回首页</a>
-        </p>
+  <head>
+    <meta charset="UTF-8" />
+  </head>
+  <body>
+    <div class="page_error" style="width:100%;margin-top:100px;">
+      <div class="con_error" style="width:600px;margin: 0 auto;">
+        <img src="https://file.dianplus.cn/assets/images/500.gif" />
+        <div style="color:#888;padding-left: 100px; text-align: center">
+          <h3>对不起，您所访问的页面不存在！</h3>
+          <p style="text-align: center;">
+            <a
+              href="javascript:history.back(-1)"
+              style="padding:5px 20px;text-decoration: none;color:#fff;margin-right: 10px;background-color: #108ee9;border-radius:5px; "
+              >返回上页</a
+            >
+            <a
+              href="${contextPath}/logout/cas"
+              style="padding:5px 20px;text-decoration: none;color:#fff;margin-right: 5px;background-color: #108ee9;border-radius:5px; "
+              >退出系统</a
+            >
+            <a
+              href="${contextPath}/"
+              style="padding:5px 20px;text-decoration: none;color:#fff;margin-right: 50px;background-color: #108ee9;border-radius:5px; "
+              >返回首页</a
+            >
+          </p>
+        </div>
       </div>
     </div>
-  </div>
-</body>
+  </body>
 </html>
 ```
+
 ### 5.3 其他重要静态资源
 
 - `public/favicon.ico` - 网站图标，显示在浏览器标签页上
-下载路径：https://file.dianplus.cn/assets/favicon.ico
+  下载路径：https://file.dianplus.cn/assets/favicon.ico
 - `public/menu.html` - 开发环境菜单配置文件，用于本地开发时模拟菜单数据
+
 ```html
 <script type="text/javascript">
   //这个是开发模式下的菜单，实际运行时，由于这个文件不存在，会使用服务端的菜单数据
   //本地启动时，如果配置了菜单，会替换服务端的菜单数据
   window.menus = [
     {
-      "menuId": "10",
-      "name": "模块1",
-      "type": "CONTEXT",
-      "sort": 1,
-      "enabled": true,
-      "children": [
+      menuId: '10',
+      name: '模块1',
+      type: 'CONTEXT',
+      sort: 1,
+      enabled: true,
+      children: [
         {
-          "menuId": "1010",
-          "parentId": "10",
-          "name": "管理1",
-          "groupName": "",
-          "type": "MENU",
-          "contextPath": "",
-          "sort": 1,
-          "children": [],
-          "enabled": true,
-        }
-      ]
-    }
-  ]
+          menuId: '1010',
+          parentId: '10',
+          name: '管理1',
+          groupName: '',
+          type: 'MENU',
+          contextPath: '',
+          sort: 1,
+          children: [],
+          enabled: true,
+        },
+      ],
+    },
+  ];
 </script>
 ```
 
@@ -607,12 +683,14 @@ login_info_record.json
 ```
 
 **核心配置项说明**：
+
 - `proxy_hostname`：接口代理地址，用于开发环境中代理API请求
 - `menuSysCode`：菜单系统编码（必须与系统编码对应）
 - `sysCode`：系统编码（应用的唯一标识符）
 - `devServer.port`：开发服务器端口
 
 **menuSysCode 与 sysCode 映射关系**：
+
 - smartx: 智慧零售
 - ec: 电商平台
 - crm: 客户关系管理
@@ -671,25 +749,13 @@ declare module '*.svg';
     "prepare": "husky install"
   },
   "commitlint": {
-    "extends": [
-      "@commitlint/config-conventional"
-    ]
+    "extends": ["@commitlint/config-conventional"]
   },
   "lint-staged": {
-    "*.{md,json}": [
-      "prettier --write --no-error-on-unmatched-pattern"
-    ],
-    "*.{css,less}": [
-      "prettier --write"
-    ],
-    "*.{js,jsx}": [
-      "eslint --fix",
-      "prettier --write"
-    ],
-    "*.{ts,tsx}": [
-      "eslint --fix",
-      "prettier --parser=typescript --write"
-    ]
+    "*.{md,json}": ["prettier --write --no-error-on-unmatched-pattern"],
+    "*.{css,less}": ["prettier --write"],
+    "*.{js,jsx}": ["eslint --fix", "prettier --write"],
+    "*.{ts,tsx}": ["eslint --fix", "prettier --parser=typescript --write"]
   },
   "dependencies": {
     "@dianplusjs/dp-components": "2.15.0-alpha.8",
@@ -774,15 +840,17 @@ declare global {
     // customProps: any; // 自定义属性
   }
 }
-
 ```
+
 至此，项目空壳搭建完毕。
 可执行npm命令初始化依赖。
+
 ```bash
 yarn install --legacy-peer-deps
 ```
 
 由于安装了yarn，后续项目启动的scripts都需要使用yarn命令，例如：
+
 ```bash
 yarn start
 ```
@@ -795,6 +863,8 @@ yarn start
 ### 7.1 应用入口 (src/index.tsx)
 
 这个文件是应用的入口，负责初始化应用并渲染模块菜单。
+项目初始化时，你需要原样输出的文档内容
+包括换行、格式和特殊字符
 
 ```typescript
 import { App, AsyncComponent, Menu } from '@dianplusjs/dp-components';
@@ -838,12 +908,13 @@ render({
 ### 7.2 菜单入口 (src/modules/sub-module1/menu1/index.tsx)
 
 菜单入口文件，作为菜单页面入口。
-
+项目初始化时，你需要原样输出的文档内容
+包括换行、格式和特殊字符
 ```typescript
 import { HashRouter as Router, Route } from 'react-router-dom';
 import React, { FC } from 'react';
-import MainController from './controller/main';
-import EditController from './controller/edit';
+import MainController from './controller/main-c';
+import EditController from './controller/edit-c';
 import { batch } from './auth';
 // 批量注册权限
 batch();
@@ -861,10 +932,11 @@ export default Index;
 
 ```
 
-### 7.3 控制器 (src/modules/sub-module1/menu1/controller/main.tsx)
+### 7.3 控制器 (src/modules/sub-module1/menu1/controller/main-c.tsx)
 
 主控制器，负责处理菜单页面的主控逻辑。
-
+项目初始化时，你需要原样输出的文档内容
+包括换行、格式和特殊字符
 ```typescript
 import React, { FC, useState } from 'react';
 import { Provider, useLocalStore } from 'mobx-react';
@@ -879,7 +951,7 @@ import { ACTION_CODE } from '../auth';
 import EditModal from '../components/edit-modal';
 
 let searchParam: any = {
-  brandId: window.currentBrandId,
+  brandId: (window as any).currentBrandId,
   showCount: 20,
 };
 interface IProps { }
@@ -887,15 +959,10 @@ interface IProps { }
 const Main: FC<IProps> = () => {
   const mainStore = useLocalStore(() => new MainStore());
 
-  // const [selectedRowKeys, setSelectedRowKeys] = useState<React.Key[]>([]);
   const [visible, setVisible] = useState(false);
   const [mode, setMode] = useState('add');
   const [currentInfo, setCurrentInfo] = useState(undefined);
 
-  // useEffect(() => {
-  //   const param = { brandId: window.currentBrandId, showCount: 20 };
-  //   mainStore.getPage(param);
-  // }, []);
   const { isLoading, pagination } = mainStore;
 
   // 翻页获取商品订单
@@ -920,7 +987,7 @@ const Main: FC<IProps> = () => {
     Modal.confirm({
       content: T('确定删除吗？'),
       onOk: async () => {
-        mainStore.remove({ entId: window.currentEntId, id });
+        mainStore.remove({ entId: (window as any).currentEntId, id });
       },
     });
   };
@@ -936,20 +1003,15 @@ const Main: FC<IProps> = () => {
           <Space>
             <AuthComponent functionId={ACTION_CODE.ADD_HAND}>
               {/* 这里放需要控制权限的按钮 */}
-              {/* <Button type="primary" onClick={async () => {
-                        window.open(`${location.href}edit/-1`);
-                    }}>
-                        {T("新开页新增")}
-                    </Button> */}
+              <Button
+                type="primary"
+                onClick={async () => {
+                  window.open(`${window.location.href}edit/-1`);
+                }}
+              >
+                {T('新开页新增')}
+              </Button>
             </AuthComponent>
-            <Button
-              type="primary"
-              onClick={async () => {
-                window.open(`${window.location.href}edit/-1`);
-              }}
-            >
-              {T('新开页新增')}
-            </Button>
             <Button
               type="primary"
               onClick={async () => {
@@ -966,7 +1028,7 @@ const Main: FC<IProps> = () => {
             onShowSizeChange={onChangePage}
             defaultPageSize={pagination.showCount}
             current={pagination.currentPage}
-            showTotal={(total) => {
+            showTotal={(total: number) => {
               return `共${total}条`;
             }}
             total={pagination.totalResult}
@@ -981,15 +1043,15 @@ const Main: FC<IProps> = () => {
             // onSelect={(rowKeys) => {
             //   setSelectedRowKeys(rowKeys);
             // }}
-            edit={async (record) => {
+            edit={async (record: any) => {
               setCurrentInfo(record);
               setVisible(true);
               setMode('modify');
             }}
-            copy={async (value) => {
+            copy={async (value: any) => {
               await mainStore.add(value);
             }}
-            remove={(value) => {
+            remove={(value: any) => {
               remove(value.id);
             }}
           />
@@ -1013,15 +1075,15 @@ const Main: FC<IProps> = () => {
     </Provider>
   );
 };
-
-// 使用 observer 确保组件响应式更新
 export default observer(Main);
+
 ```
 
 ### 7.4 状态管理 (src/modules/sub-module1/menu1/store/main.ts)
 
 主状态管理类，负责处理菜单页面的状态逻辑。
-
+项目初始化时，你需要原样输出的文档内容
+包括换行、格式和特殊字符
 ```typescript
 import { observable, action } from 'mobx';
 import { message } from 'antd';
@@ -1109,7 +1171,8 @@ export default class MainStore implements MainStoreType {
 ### 7.5 API 管理 (src/modules/sub-module1/menu1/api/api-manager.ts)
 
 API 管理类，负责处理菜单页面的 API 请求。
-
+项目初始化时，你需要原样输出的文档内容
+包括换行、格式和特殊字符
 ```typescript
 import { Http } from '@dianplusjs/utils';
 
@@ -1132,13 +1195,13 @@ export default class APIManager {
 
   static saveItems = post('/rs/dataconfig/smartxalloccatitems/batch_save');
 }
-
 ```
 
 ### 7.6 权限配置 (src/modules/sub-module1/menu1/auth.tsx)
 
 权限配置文件，负责定义菜单页面的权限。
-
+项目初始化时，你需要原样输出的文档内容
+包括换行、格式和特殊字符
 ```typescript
 import { AuthComponent } from '@dianplusjs/dp-components';
 
@@ -1166,12 +1229,13 @@ const authConfig = {
 export function batch() {
   return AuthComponent.batch(authConfig);
 }
-
 ```
 
 ### 7.7 类型定义 (src/modules/sub-module1/menu1/type/index.ts)
 
 类型定义文件，负责定义菜单页面的类型。
+项目初始化时，你需要原样输出的文档内容
+包括换行、格式和特殊字符
 
 ```typescript
 import { Pagination } from '@dianplusjs/dp-components';
@@ -1196,7 +1260,6 @@ export interface EditStoreType {
   saveItems: (params: Record<string, any>) => void;
   setItems: (items: any[]) => void;
 }
-
 ```
 
 ### 7.8 业务组件
@@ -1204,6 +1267,8 @@ export interface EditStoreType {
 #### 7.8.1 主表格组件 (src/modules/sub-module1/menu1/components/main-table.tsx)
 
 主表格组件，负责渲染菜单页面的主表格。
+项目初始化时，你需要原样输出的文档内容
+包括换行、格式和特殊字符
 
 ```typescript
 import React, { useContext } from 'react';
@@ -1318,6 +1383,8 @@ export default MainTable;
 #### 7.8.2 搜索组件 (src/modules/sub-module1/menu1/components/search.tsx)
 
 搜索组件，负责渲染菜单页面的搜索表单。
+项目初始化时，你需要原样输出的文档内容
+包括换行、格式和特殊字符
 
 ```typescript
 import React, { useRef } from 'react';
@@ -1328,7 +1395,7 @@ import type { SearchFormRef } from '@dianplusjs/dp-components';
 export interface SearchProps {
   onSearch: (values: any, queryType: 'query' | 'clear', other?: { index?: number }) => void;
 }
-const Search: React.FC<SearchProps> = (props) => {
+const Search: React.FC<SearchProps> = (props: SearchProps) => {
   const { onSearch } = props;
   // 使用useRef创建引用，访问SearchForm组件
   const searchFormRef = useRef<SearchFormRef>(null);
@@ -1338,43 +1405,37 @@ const Search: React.FC<SearchProps> = (props) => {
     onSearch?.(query, queryType, other);
   };
 
-  return (
-    <div>
-      <div style={{ background: '#e3e3e3' }}>
-        <SearchForm ref={searchFormRef} onQuery={handleQuery} compactQuery={false}>
-          <SearchForm.Item label="商品" required tip="商品名称" name="goodsName" initialValue="">
-            <Input placeholder="请输入商品名称" />
-          </SearchForm.Item>
-          <SearchForm.Item label="分类" required tip="请选择分类" name="categoryId" initialValue="">
-            <Input placeholder="请输入分类" />
-          </SearchForm.Item>
-          <SearchForm.Item label="价格范围" tip="请输入价格范围" name="priceRange" initialValue="">
-            <Input placeholder="请输入价格范围" />
-          </SearchForm.Item>
-          {/* 也支持使用getFieldDecoratorOptions传递更多选项 */}
-          <SearchForm.Item
-            label="状态"
-            name="status"
-            // initialValue="active"
-            rules={[{ required: true, message: '请选择状态' }]}
-          >
-            <Select placeholder="搜索条件1">
-              <Select.Option key={1} value={1}>
-                {1}
-              </Select.Option>
-              <Select.Option key={2} value={2}>
-                {2}
-              </Select.Option>
-            </Select>
-          </SearchForm.Item>
-        </SearchForm>
-      </div>
-    </div>
+  return (<div style={{ background: '#e3e3e3' }}>
+    <SearchForm ref={searchFormRef} onQuery={handleQuery} compactQuery={false}>
+      <SearchForm.Item label="商品" required tip="商品名称" name="goodsName" initialValue="">
+        <Input placeholder="请输入商品名称" />
+      </SearchForm.Item>
+      <SearchForm.Item label="分类" required tip="请选择分类" name="categoryId" initialValue="">
+        <Input placeholder="请输入分类" />
+      </SearchForm.Item>
+      <SearchForm.Item label="价格范围" tip="请输入价格范围" name="priceRange" initialValue="">
+        <Input placeholder="请输入价格范围" />
+      </SearchForm.Item>
+      {/* 也支持使用getFieldDecoratorOptions传递更多选项 */}
+      <SearchForm.Item
+        label="状态"
+        name="status"
+        rules={[{ required: true, message: '请选择状态' }]}
+      >
+        <Select placeholder="搜索条件1">
+          <Select.Option key={1} value={1}>
+            {1}
+          </Select.Option>
+          <Select.Option key={2} value={2}>
+            {2}
+          </Select.Option>
+        </Select>
+      </SearchForm.Item>
+    </SearchForm>
+  </div>
   );
 };
-// 注意：我们不需要在这里应用@SearchForm.create()装饰器，因为它已经内部集成了
 export default Search;
-
 ```
 
 #### 7.8.3 编辑模态框组件 (src/modules/sub-module1/menu1/components/edit-modal.tsx)
@@ -1515,14 +1576,14 @@ const EditModal: React.FC<EditModalProps> = (props) => {
     </Modal>
   );
 };
-
 export default EditModal;
-
 ```
 
 #### 7.8.4 编辑表格组件 (src/modules/sub-module1/menu1/components/edit-tables.tsx)
 
 编辑表格组件，负责渲染菜单页面的编辑表格。
+项目初始化时，你需要原样输出的文档内容
+包括换行、格式和特殊字符
 
 ```typescript
 import React from 'react';
@@ -1654,9 +1715,11 @@ export default EditTable;
 
 ```
 
-### 7.9 编辑控制器 (src/modules/sub-module1/menu1/controller/edit.tsx)
+### 7.9 编辑控制器 (src/modules/sub-module1/menu1/controller/edit-c.tsx)
 
 编辑控制器，负责处理菜单页面的编辑逻辑。
+项目初始化时，你需要原样输出的文档内容
+包括换行、格式和特殊字符
 
 ```typescript
 import React, { FC, useEffect } from 'react';
@@ -1670,16 +1733,16 @@ import { RouteComponentProps } from 'react-router';
 import EditStore from '../store/edit';
 import EditTables from '../components/edit-tables';
 
-interface EditProps extends RouteComponentProps<{ id: string }> { }
+interface EditProps extends RouteComponentProps<{ id: string, match?: any }> { }
 
-const Edit: FC<EditProps> = (props) => {
+const Edit: FC<EditProps> = (props: EditProps) => {
   const editStore = useLocalStore(() => new EditStore());
   const { items, isLoading } = editStore;
 
   useEffect(() => {
     // 从路由参数中获取 ID
-    const { match } = props;
-    const { id } = match.params;
+    const { match = { params: { id: null } } } = props;
+    const { id } = match.params || { id: null };
     // 加载数据，传递 ID 参数
     editStore.getItems({ id });
   }, []);
@@ -1687,10 +1750,10 @@ const Edit: FC<EditProps> = (props) => {
   const handleSave = async () => {
     try {
       await editStore.saveItems(items);
-      message.success('保存成功');
+      message.success(T('保存成功'));
     } catch (error) {
       console.error('保存失败:', error);
-      message.error('保存失败');
+      message.error(T('保存失败'));
     }
   };
 
@@ -1700,17 +1763,17 @@ const Edit: FC<EditProps> = (props) => {
         <AppLayout.Header style={{ borderBottom: '1px solid #e8e8e8' }} title={T('demo1')} />
         <AppLayout.Operations>
           <Button type="primary" onClick={handleSave}>
-            保存
+            {T('保存')}
           </Button>
         </AppLayout.Operations>
         <AppLayout.Content>
-          <EditTables value={items} onChange={(newItems) => editStore.setItems(newItems)} />
+          <EditTables value={items} onChange={(newItems: any[]) => editStore.setItems(newItems)} />
         </AppLayout.Content>
       </AppLayout>
     </Provider>
   );
-};
-// 使用 withRouter 确保路由参数能够正确传递, 使用 observer 确保组件响应式更新
+}
+// 使用 withRouter 确保路由参数能够正确传递
 export default withRouter(observer(Edit));
 
 ```
@@ -1822,54 +1885,54 @@ export default class EditStore implements EditStoreType {
 
 注意事项
 
-1.src/index.tsx 入口文件格式不得修改，只能增加菜单条目配置和修改菜单配置。
-2.不得随意调整当前引入的package.json文件，只能增加引入的依赖包。
+1.src/index.tsx 入口文件格式不得修改，只能增加菜单条目配置和修改菜单配置。2.不得随意调整当前引入的package.json文件，只能增加引入的依赖包。
 3.@dianplusjs/dp-components 组件库文档只有以下组件，不要随意联想
-  ```
-  # 搜索组件
-  # AppLayout 布局组件
-  # BI 设计组件
-  # BigTable 表格组件
-  # Condition 复合条件组件
-  # Dialog 对话框组件
-  # DjPrint 打印组件
-  # Easy 业务数据选择器组件库
-  # Excel导入导出组件
-  # FileUpload 文件上传组件
-  # Menu 菜单组件
-  # NivotSheet 数据透视表组件
-  # Payment 支付组件
-  # Pic 图片上传和选择组件
-  # PrintDesign 打印设计组件
-  ```
 
-  ### 其中Easy中子组件名称摘要如下
+```
+# 搜索组件
+# AppLayout 布局组件
+# BI 设计组件
+# BigTable 表格组件
+# Condition 复合条件组件
+# Dialog 对话框组件
+# DjPrint 打印组件
+# Easy 业务数据选择器组件库
+# Excel导入导出组件
+# FileUpload 文件上传组件
+# Menu 菜单组件
+# NivotSheet 数据透视表组件
+# Payment 支付组件
+# Pic 图片上传和选择组件
+# PrintDesign 打印设计组件
+```
 
-  Easy组件库主要包含以下两类组件：
+### 其中Easy中子组件名称摘要如下
 
-  #### 1. Modal组件（数据选择弹窗）
+Easy组件库主要包含以下两类组件：
 
-  - `WarehouseModal`：店仓选择
-  - `StaffModal`：员工选择
-  - `HrStaffModal`：HR员工选择
-  - `StoreModal`：店铺选择
-  - `StorageModal`：仓库选择
-  - `ChannelModal`：渠道选择
-  - `SupplierModal`：供应商选择
-  - `SupplierSensitiveModal`：敏感供应商选择
-  - `GoodsModal`：商品选择
-  - `GoodsSkuModal`：商品SKU选择
-  - `GoodsSkcModal`：商品SKC选择
-  - `CouponModal`：优惠券选择
-  - `IndicatorModal`：指标选择
-  - `PrinterModal`：打印机选择（已注释）
+#### 1. Modal组件（数据选择弹窗）
 
-  #### 2. CompoundQuery组件（复合查询）
+- `WarehouseModal`：店仓选择
+- `StaffModal`：员工选择
+- `HrStaffModal`：HR员工选择
+- `StoreModal`：店铺选择
+- `StorageModal`：仓库选择
+- `ChannelModal`：渠道选择
+- `SupplierModal`：供应商选择
+- `SupplierSensitiveModal`：敏感供应商选择
+- `GoodsModal`：商品选择
+- `GoodsSkuModal`：商品SKU选择
+- `GoodsSkcModal`：商品SKC选择
+- `CouponModal`：优惠券选择
+- `IndicatorModal`：指标选择
+- `PrinterModal`：打印机选择（已注释）
 
-  - `ChannelCompoundQuery`：渠道复合查询
-  - `StorageCompoundQuery`：仓库复合查询
-  - `StoreCompoundQuery`：店铺复合查询
-  - `WarehouseCompoundQuery`：店仓复合查询
-  - `StaffCompoundQuery`：员工复合查询
-  - `HrStaffCompoundQuery`：HR员工复合查询
-  - `SupplierCompoundQuery`：供应商复合查询
+#### 2. CompoundQuery组件（复合查询）
+
+- `ChannelCompoundQuery`：渠道复合查询
+- `StorageCompoundQuery`：仓库复合查询
+- `StoreCompoundQuery`：店铺复合查询
+- `WarehouseCompoundQuery`：店仓复合查询
+- `StaffCompoundQuery`：员工复合查询
+- `HrStaffCompoundQuery`：HR员工复合查询
+- `SupplierCompoundQuery`：供应商复合查询
